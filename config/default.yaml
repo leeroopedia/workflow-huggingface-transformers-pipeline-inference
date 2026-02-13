@@ -1,0 +1,27 @@
+# Default configuration for Pipeline Inference.
+#
+# Override any value via CLI flags — run:
+#   python scripts/run_pipeline.py --help
+
+# Pipeline settings
+task: "text-generation"
+model: "openai-community/gpt2"          # lightweight default
+# device: null                            # auto-detect (use "cpu", 0, "cuda:0", etc.)
+# device_map: "auto"                      # uncomment for large models
+# torch_dtype: "bfloat16"                 # set precision (float16, bfloat16, float32)
+trust_remote_code: false
+
+# Inference parameters (forwarded to pipeline.__call__)
+inference:
+  max_new_tokens: 100
+  do_sample: true
+  temperature: 0.7
+  top_k: 50
+  top_p: 0.95
+  num_return_sequences: 1
+  return_full_text: true
+
+# Default prompts used when no input is provided via CLI
+prompts:
+  - "The future of artificial intelligence is"
+  - "Once upon a time in a land far away,"

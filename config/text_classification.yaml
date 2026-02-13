@@ -1,0 +1,13 @@
+# Configuration for text classification / sentiment analysis.
+
+task: "text-classification"
+model: "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+trust_remote_code: false
+
+inference:
+  top_k: null                            # return all labels (null = default)
+
+prompts:
+  - "I absolutely loved this movie, it was fantastic!"
+  - "The service was terrible and the food was cold."
+  - "It was an okay experience, nothing special."
