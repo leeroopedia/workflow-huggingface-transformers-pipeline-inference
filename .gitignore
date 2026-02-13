@@ -22,7 +22,7 @@ env/
 Thumbs.db
 
 # Model cache (can be large)
-models/
+/models/
 *.bin
 *.safetensors
 
